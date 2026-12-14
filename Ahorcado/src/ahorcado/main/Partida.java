@@ -10,7 +10,8 @@ public class Partida {
 			Arrays.asList("JAVA", "CALIDAD", "MEDICION", "PROCESO", "AUTOMATA", "HILOS", "RECURSOS", "SOFTWARE"));
 	private String palabraSolucion;
 	private ArrayList<Character> estadoSolucion;
-	int fallos;
+	private int fallos;
+	private static final int MAX_FALLOS = 6;
 
 	public Partida() {
 		Random rand = new Random();
@@ -48,7 +49,7 @@ public class Partida {
 				acierto = true;
 			}
 		}
-		if(!acierto) {
+		if (!acierto) {
 			fallos++;
 		}
 		return acierto;
@@ -56,5 +57,13 @@ public class Partida {
 
 	public int getFallos() {
 		return fallos;
+	}
+
+	public boolean haGanado() {
+		return !estadoSolucion.contains('_');
+	}
+
+	public boolean estaTerminada() {
+		return fallos >= MAX_FALLOS || haGanado();
 	}
 }
