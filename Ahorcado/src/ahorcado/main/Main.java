@@ -8,11 +8,13 @@ public class Main {
 		Scanner scanner = new Scanner(System.in);
 		System.out.println("AHORCADO (v1.0)");
 		Partida partida = new Partida();
+		
 
-		while (true) {
+		while (partida.getFallos()<6) {
 			System.out.println("\nPalabra: " + partida.getPalabraOculta());
 			char letra = ' ';
 			boolean entradaValida = false;
+			Ahorcado.dibujar(partida.getFallos());
 
 			do {
 				System.out.print("Introduce una letra: ");

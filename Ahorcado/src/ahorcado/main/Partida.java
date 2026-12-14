@@ -10,11 +10,13 @@ public class Partida {
 			Arrays.asList("JAVA", "CALIDAD", "MEDICION", "PROCESO", "AUTOMATA", "HILOS", "RECURSOS", "SOFTWARE"));
 	private String palabraSolucion;
 	private ArrayList<Character> estadoSolucion;
+	int fallos;
 
 	public Partida() {
 		Random rand = new Random();
 		this.palabraSolucion = PALABRAS_CPU.get(rand.nextInt(PALABRAS_CPU.size()));
 		ocultarPalabra();
+		this.fallos = 0;
 	}
 
 	private void ocultarPalabra() {
@@ -35,7 +37,7 @@ public class Partida {
 	public String getPalabraSecreta() {
 		return palabraSolucion;
 	}
-	
+
 	public boolean comprobarLetra(char letra) {
 		char letraMayus = Character.toUpperCase(letra);
 		boolean acierto = false;
@@ -46,6 +48,13 @@ public class Partida {
 				acierto = true;
 			}
 		}
+		if(!acierto) {
+			fallos++;
+		}
 		return acierto;
+	}
+
+	public int getFallos() {
+		return fallos;
 	}
 }
