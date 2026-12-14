@@ -36,4 +36,17 @@ public class Partida {
 		return palabraSolucion;
 	}
 
+	public boolean comprobarLetra(char letra) {
+		char letraMayus = Character.toUpperCase(letra);
+		boolean acierto = false;
+
+		for (int i = 0; i < palabraSolucion.length(); i++) {
+			if (palabraSolucion.charAt(i) == letraMayus) {
+				estadoSolucion.set(i, letraMayus);
+				acierto = true;
+			}
+		}
+		return acierto;
+	}
+
 }
