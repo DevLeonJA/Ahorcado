@@ -17,6 +17,7 @@ public class Main {
 		Partida partida = new Partida();
 		while (!partida.estaTerminada()) {
 			Ahorcado.dibujar(partida.getFallos());
+			System.out.println("Fallos: " + partida.getFallos() + "/6");
 			System.out.println("\nPalabra: " + partida.getPalabraOculta());
 			char letra = leerLetra();
 			if (partida.comprobarLetra(letra)) {
