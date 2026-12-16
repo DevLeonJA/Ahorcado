@@ -66,4 +66,11 @@ public class Partida {
 	public boolean estaTerminada() {
 		return fallos >= MAX_FALLOS || haGanado();
 	}
+	
+	public void setPalabraSolucion(String palabra) {
+		this.palabraSolucion = palabra;
+	    this.fallos = 0;
+	    this.estadoSolucion.clear();
+	    ocultarPalabra();
+	}
 }
