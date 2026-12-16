@@ -74,10 +74,14 @@ public class Main {
 				System.out.println("Fallos: " + p1.getFallos() + "/6");
 				System.out.println("Palabra: " + p1.getPalabraOculta());
 				char letra1 = leerLetra();
-				if (p1.comprobarLetra(letra1)) {
-					System.out.println("¡Letra acertada!");
+				if (!p1.comprobarLetra(letra1)) {
+					if (p1.comprobarLetra(letra1)) {
+						System.out.println("¡Letra acertada!");
+					} else {
+						System.out.println("Oh, fallaste, la letra no está en la palabra.");
+					}
 				} else {
-					System.out.println("Oh, fallaste, la letra no está en la palabra.");
+					System.out.println("Esa letra ya fue usada");
 				}
 
 				if (!p1.estaTerminada()) {
@@ -86,10 +90,14 @@ public class Main {
 					System.out.println("Fallos: " + p2.getFallos() + "/6");
 					System.out.println("Palabra: " + p2.getPalabraOculta());
 					char letra2 = leerLetra();
-					if (p2.comprobarLetra(letra2)) {
-						System.out.println("¡Letra acertada!");
+					if (!p2.comprobarLetra(letra2)) {
+						if (p2.comprobarLetra(letra2)) {
+							System.out.println("¡Letra acertada!");
+						} else {
+							System.out.println("Oh, fallaste, la letra no está en la palabra.");
+						}
 					} else {
-						System.out.println("Oh, fallaste, la letra no está en la palabra.");
+						System.out.println("Esa letra ya fue usada");
 					}
 				}
 			}
@@ -109,13 +117,13 @@ public class Main {
 						+ p2.getPalabraSecreta());
 				j2.sumarVictorias();
 			}
-			
+
 			ronda++;
 		}
-		
+
 		if (j1.getVictorias() == 3) {
 			System.out.println("El ganador de todo el juego fue el jugador 1 :D");
-		}else {
+		} else {
 			System.out.println("El ganador de todo el juego fue el jugador 2 :D");
 		}
 	}

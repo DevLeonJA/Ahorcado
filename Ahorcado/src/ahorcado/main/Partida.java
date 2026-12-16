@@ -12,12 +12,14 @@ public class Partida {
 	private ArrayList<Character> estadoSolucion;
 	private int fallos;
 	private static final int MAX_FALLOS = 6;
+	private ArrayList<Character> letrasUsadas;
 
 	public Partida() {
 		Random rand = new Random();
 		this.palabraSolucion = PALABRAS_CPU.get(rand.nextInt(PALABRAS_CPU.size()));
 		ocultarPalabra();
 		this.fallos = 0;
+		this.letrasUsadas = new ArrayList<>();
 	}
 
 	private void ocultarPalabra() {
@@ -40,6 +42,10 @@ public class Partida {
 	}
 
 	public boolean comprobarLetra(char letra) {
+		letra = Character.toUpperCase(letra);
+		if (!letrasUsadas.contains(letra)) {
+			letrasUsadas.add(letra);
+		}
 		char letraMayus = Character.toUpperCase(letra);
 		boolean acierto = false;
 
@@ -72,5 +78,11 @@ public class Partida {
 	    this.fallos = 0;
 	    this.estadoSolucion.clear();
 	    ocultarPalabra();
+	    this.letrasUsadas.clear();
 	}
+	
+	public boolean letraUsada(char letra) {
+		return letrasUsadas.contains(Character.toUpperCase(letra));
+	}
+	
 }
