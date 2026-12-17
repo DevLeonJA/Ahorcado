@@ -74,7 +74,7 @@ public class Main {
 				System.out.println("Fallos: " + p1.getFallos() + "/6");
 				System.out.println("Palabra: " + p1.getPalabraOculta());
 				char letra1 = leerLetra();
-				if (!p1.comprobarLetra(letra1)) {
+				if (!p1.letraUsada(letra1)) {
 					if (p1.comprobarLetra(letra1)) {
 						System.out.println("¡Letra acertada!");
 					} else {
@@ -90,7 +90,7 @@ public class Main {
 					System.out.println("Fallos: " + p2.getFallos() + "/6");
 					System.out.println("Palabra: " + p2.getPalabraOculta());
 					char letra2 = leerLetra();
-					if (!p2.comprobarLetra(letra2)) {
+					if (!p2.letraUsada(letra2)) {
 						if (p2.comprobarLetra(letra2)) {
 							System.out.println("¡Letra acertada!");
 						} else {
@@ -135,13 +135,16 @@ public class Main {
 			System.out.println("Fallos: " + partida.getFallos() + "/6");
 			System.out.println("\nPalabra: " + partida.getPalabraOculta());
 			char letra = leerLetra();
-			if (partida.comprobarLetra(letra)) {
-				System.out.println("¡Letra acertada!");
+			if (!partida.letraUsada(letra)) {
+				if (partida.comprobarLetra(letra)) {
+					System.out.println("¡Letra acertada!");
+				} else {
+					System.out.println("Oh, fallaste la letra no está en la palabra.");
+				}
 			} else {
-				System.out.println("Oh, fallaste la letra no está en la palabra.");
+				System.out.println("Esta letra ya ha sido usada");
 			}
 		}
-
 		Ahorcado.dibujar(partida.getFallos());
 		if (partida.haGanado()) {
 			System.out.println("\n¡GANADOR!:D. Has adivinado la palabra: " + partida.getPalabraSecreta());
@@ -149,6 +152,7 @@ public class Main {
 			System.out.println("\nOh, has perdido :(. Te has quedado sin intentos. La palabra era: "
 					+ partida.getPalabraSecreta());
 		}
+
 	}
 
 	private static char leerLetra() {
