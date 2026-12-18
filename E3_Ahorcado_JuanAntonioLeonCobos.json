@@ -1,0 +1,179 @@
+{
+  "schema_version": "PSM-CMEPPS-2026-E3",
+  "project_metadata": {
+    "student_id": "Juan Antonio León Cobos",
+    "project_name": "Juego del Ahorcado",
+    "repository_url": "https://github.com/DevLeonJA/Ahorcado",
+    "language": "Java",
+    "process_template": "PSP0/PSP1",
+    "loc_counting_criterion": "Líneas de código Java no vacías y sin comentarios (aplicado de forma constante en v1.0 y v1.1)"
+  },
+  "metric_mapping_from_e1": [
+    {
+      "e1_original_name": "Esfuerzo previsto (EP)",
+      "metric_id": "PLAN_EFFORT_ESTIMATED",
+      "unit": "minutes"
+    },
+    {
+      "e1_original_name": "Esfuerzo real total (ERT)",
+      "metric_id": "PLAN_EFFORT_ACTUAL",
+      "unit": "minutes"
+    },
+    {
+      "e1_original_name": "Issues comprometidas (ISC)",
+      "metric_id": "PLAN_ISSUES_COMMITTED",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "Issues completadas (ISCT)",
+      "metric_id": "PLAN_ISSUES_COMPLETED",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "Esfuerzo real por fase (ERF)",
+      "metric_id": "RES_EFFORT_BY_PHASE",
+      "unit": "minutes"
+    },
+    {
+      "e1_original_name": "LOC por versión (LOC_1.0 y LOC_1.1)",
+      "metric_id": "SIZE_LOC_TOTAL",
+      "unit": "loc"
+    },
+    {
+      "e1_original_name": "LOC incorporadas/modificadas (LOC_M)",
+      "metric_id": "SIZE_LOC_DELTA",
+      "unit": "loc"
+    },
+    {
+      "e1_original_name": "Número de defectos por fase de introducción (DI)",
+      "metric_id": "QUAL_DEFECTS_INJECTED_PHASE",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "Número de defectos por fase de detección/eliminación (DE)",
+      "metric_id": "QUAL_DEFECTS_REMOVED_PHASE",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "Cycle Time (TC - TI)",
+      "metric_id": "PLAN_UNIT_CYCLE_TIME",
+      "unit": "hours"
+    },
+    {
+      "e1_original_name": "Releases por período, etiqueta, fecha y commit",
+      "metric_id": "TECH_RELEASE_INFO",
+      "unit": "object"
+    },
+    {
+      "e1_original_name": "Tiempo último commit -> release",
+      "metric_id": "TECH_LEAD_TIME_DELIVERY",
+      "unit": "hours"
+    }
+  ],
+  "increments": {
+    "v1.0": {
+      "release_tag": "v1.0",
+      "release_date": "2026-12-15",
+      "release_url": "https://github.com/DevLeonJA/Ahorcado/releases/tag/v1.0",
+      "commit_hash": "54918a9",
+      "milestone": "E2 Entrega version 1.0",
+      "measurements": {
+        "PLAN_EFFORT_ESTIMATED": 300,
+        "PLAN_EFFORT_ACTUAL": 285,
+        "PLAN_ISSUES_COMMITTED": 4,
+        "PLAN_ISSUES_COMPLETED": 4,
+        "RES_EFFORT_BY_PHASE": {
+          "planning": 15,
+          "design": 46,
+          "code": 195,
+          "compile": 4,
+          "test": 14,
+          "postmortem": 11
+        },
+        "SIZE_LOC_TOTAL": 161,
+        "SIZE_LOC_DELTA": 161,
+        "QUAL_DEFECTS_INJECTED_PHASE": {
+          "planning": 0,
+          "design": 2,
+          "code": 1,
+          "compile": 0,
+          "test": 0
+        },
+        "QUAL_DEFECTS_REMOVED_PHASE": {
+          "planning": 0,
+          "design": 0,
+          "code": 2,
+          "compile": 0,
+          "test": 1
+        },
+        "PLAN_UNIT_CYCLE_TIME": null,
+        "TECH_RELEASE_INFO": {
+          "tag": "v1.0",
+          "date": "2026-12-15",
+          "commit": "54918a9",
+          "notes": "Juego 1 jugador vs CPU"
+        },
+        "TECH_LEAD_TIME_DELIVERY": null
+      },
+      "custom_metrics": {
+        "PLAN_ESTIMATION_ERROR_PERCENT": -5.0,
+        "SIZE_PRODUCTIVITY_LOC_PER_HOUR": 33.89,
+        "QUAL_DEFECT_DENSITY_KLOC": 18.63
+      }
+    },
+    "v1.1": {
+      "release_tag": "v1.1",
+      "release_date": "2026-12-18",
+      "release_url": "https://github.com/DevLeonJA/Ahorcado/releases/tag/v1.1",
+      "commit_hash": "5b9cd16",
+      "milestone": "E3 Entrega version 1.1",
+      "measurements": {
+        "PLAN_EFFORT_ESTIMATED": 120,
+        "PLAN_EFFORT_ACTUAL": 105,
+        "PLAN_ISSUES_COMMITTED": 5,
+        "PLAN_ISSUES_COMPLETED": 5,
+        "RES_EFFORT_BY_PHASE": {
+          "planning": 6,
+          "design": 28,
+          "code": 50,
+          "compile": 0,
+          "test": 15,
+          "postmortem": 6
+        },
+        "SIZE_LOC_TOTAL": 318,
+        "SIZE_LOC_DELTA": 160,
+        "QUAL_DEFECTS_INJECTED_PHASE": {
+          "planning": 0,
+          "design": 3,
+          "code": 2,
+          "compile": 0,
+          "test": 0
+        },
+        "QUAL_DEFECTS_REMOVED_PHASE": {
+          "planning": 0,
+          "design": 0,
+          "code": 3,
+          "compile": 0,
+          "test": 2
+        },
+        "PLAN_UNIT_CYCLE_TIME": null,
+        "TECH_RELEASE_INFO": {
+          "tag": "v1.1",
+          "date": "2026-12-18",
+          "commit": "5b9cd16",
+          "notes": "Modo 1vs1 mejor de 5 y no repetición"
+        },
+        "TECH_LEAD_TIME_DELIVERY": 24
+      },
+      "custom_metrics": {
+        "PLAN_ESTIMATION_ERROR_PERCENT": -12.5,
+        "SIZE_PRODUCTIVITY_LOC_PER_HOUR_INCREMENT": 91.43,
+        "SIZE_PRODUCTIVITY_LOC_PER_HOUR_TOTAL": 181.71,
+        "QUAL_DEFECT_DENSITY_KLOC_TOTAL": 15.72,
+        "QUAL_DEFECT_DENSITY_KLOC_DELTA": 31.25,
+        "TECH_RELEASE_INTERVAL_DAYS": 3,
+        "TECH_DELIVERY_FREQUENCY_PER_WEEK": 2.33
+      }
+    }
+  }
+}
